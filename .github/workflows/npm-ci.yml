@@ -1,0 +1,51 @@
+name: npm validation
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        required: true
+      directory:
+        type: string
+        default: '.'
+      lint:
+        type: boolean
+        default: true
+      test:
+        type: boolean
+        default: true
+      build:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: npm checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ inputs.directory }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          package-manager-cache: false
+      - name: Require at least one check
+        if: ${{ !inputs.lint && !inputs.test && !inputs.build }}
+        run: |
+          echo "::error::Choose lint, test or build."
+          exit 1
+      - run: npm ci
+      - if: inputs.lint
+        run: npm run lint
+      - if: inputs.test
+        run: npm test
+      - if: inputs.build
+        run: npm run build
