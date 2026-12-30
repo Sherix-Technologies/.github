@@ -1,0 +1,34 @@
+name: Problem report
+description: Describe an incorrect result, broken behavior or regression.
+title: "[Problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report sensitive issues privately to the project maintainer. Remove personal data and secrets from examples.
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Include the impact and where you noticed it.
+      placeholder: The exported report lists the last row twice, inflating the total.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: Each row appears once and the exported total matches the original.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can someone reproduce or verify it?
+      description: Share steps, relevant versions or a small fictional example. If it happens intermittently, describe the conditions.
+      placeholder: Export a three-row sample twice. Compare the number of rows in each result.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Include any known workaround, time constraint or related issue.

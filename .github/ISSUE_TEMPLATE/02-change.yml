@@ -1,0 +1,35 @@
+name: Change proposal
+description: Suggest a feature, improvement, maintenance task or documentation change.
+title: "[Change] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the proposal focused on one outcome. Use fictional examples and omit confidential information.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should change and who benefits?
+      placeholder: New contributors need a short example of how to verify their first change.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How will we know it works?
+      description: List results another person can verify.
+      placeholder: |
+        - A new contributor can follow the example without extra instructions.
+        - The example shows the expected result and what to do if it differs.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What is outside this change?
+      placeholder: Leave the existing setup process unchanged.
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Dependencies, risks or approvals
+      description: Include any timing, compatibility or handoff considerations.
